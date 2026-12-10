@@ -15,10 +15,10 @@ export const Preloader = ({ onDone }) => {
       setN(v);
       if (v >= 100) {
         clearInterval(id);
-        lift = setTimeout(() => setOut(true), 250);
+        lift = setTimeout(() => setOut(true), 120);
       }
-    }, reduce ? 1 : 50);
-    const failsafe = setTimeout(() => setOut(true), 3600);
+    }, reduce ? 1 : 30);
+    const failsafe = setTimeout(() => setOut(true), 2200);
     return () => { clearInterval(id); clearTimeout(lift); clearTimeout(failsafe); };
   }, []);
 

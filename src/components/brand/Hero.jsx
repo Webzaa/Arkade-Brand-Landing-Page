@@ -5,7 +5,7 @@ import { Lines, Arrow } from "./ui";
 export const Hero = ({ ready }) => (
   <section id="top" data-chapter="top" className={`bl-hero ${ready ? "bl-ready" : ""}`} aria-label="Arkade — Family First">
     <div className="bl-hero-bg">
-      <img src={hero.back} alt="" fetchPriority="high" data-hero-parallax />
+      <img src={hero.back} alt="" fetchPriority="low" decoding="async" data-hero-parallax />
     </div>
     <div className="bl-hero-word" aria-hidden>ARKADE</div>
 
@@ -27,6 +27,8 @@ export const Hero = ({ ready }) => (
             <img
               src={hero.image}
               alt={hero.imageAlt}
+              fetchPriority="high"
+              decoding="async"
               onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = hero.fallback; }}
             />
           </div>

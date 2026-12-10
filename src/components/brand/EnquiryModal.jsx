@@ -57,8 +57,19 @@ const Modal = ({ onClose }) => {
 
 export const EnquiryProvider = ({ children }) => {
   const [open, setOpen] = useState(false);
+
   const openEnquiry = useCallback(() => setOpen(true), []);
   const close = useCallback(() => setOpen(false), []);
+
+  // Automatically open popup after 5 seconds
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      openEnquiry();
+    }, 5000);
+
+    return () => clearTimeout(timer);
+  }, [openEnquiry]);
+
   return (
     <Ctx.Provider value={{ openEnquiry }}>
       {children}

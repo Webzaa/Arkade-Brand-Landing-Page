@@ -27,4 +27,14 @@ yarn-error.log*
 /public/api
 # Ignore Arkade build folder
 /arkadethane/
+# Ignore Arkade builds and ZIP files
+/arkade*
+
+# Ignore source backup
+/src-bkp/
+
+# Ignore environment variables
+.env
+.env.*
+!.env.example
 

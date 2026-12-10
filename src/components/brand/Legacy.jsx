@@ -63,8 +63,8 @@ export const Legacy = () => {
                     src={l.image}
                     alt={l.alt}
                     data-parallax
-                    loading="eager"
-                    fetchPriority="high"
+                    // loading="lazy"
+                    decoding="async"
                   />
               </div>
             </div>
